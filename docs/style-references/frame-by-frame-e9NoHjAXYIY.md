@@ -233,3 +233,44 @@ Private study only; we never copy its story, characters or shots.
 198. Bloom on light sources (sun, bonfire, lamps) and a light vignette.
 199. Foreground layer (grass, posts, fence) blurred in front of the camera in some shots, for depth.
 200. Keep the bold black limbs, white faces and plain stylised cast (our own look; we do not copy their characters).
+
+## O. Baca ulang penuh 2026-11-29 (untuk Cipularang)
+Semua 1.868 frame dibaca lagi berurutan dalam lembar 24 frame + diukur per frame.
+
+**Ukuran otomatis:** potongan keras di 99, 209, 387, 884, 1101, 1161, 1657. Gerak rata-rata 5–15 per frame
+(WSPEK 15–25): kamera video ini **lebih tenang**. Detik paling diam: 34–35, 41, 49–52, 59–62 (≈1–3), yaitu momen
+ekspresi dan penutup.
+
+| Frame | Isi | Kamera | Cahaya / warna |
+|---|---|---|---|
+| 0–35 | Penipu (kaos kuning) di kursi sopir, seringai licik, mata menyipit. | Wide-angle interior, drift pelan. | Langit biru jenuh di kaca. |
+| 36–39 | Kamera **menembus kaca depan** ke luar: transisi tanpa potong. | | |
+| 40–98 | Mobil merah ngerem, SUV putih menabrak, serpihan merah terbang. | Mundur di depan mobil. | Siang terik, aspal abu terang. |
+| 99–143 | Close bemper ringsek, sopir SUV kaget di balik kaca. | Drift. | |
+| 144–208 | POV sopir SUV: penipu keluar pegang leher, pincang. | Diam. | |
+| 209–307 | Dua tokoh di aspal: penipu meringis berlebihan (mulut lebar), korban bingung. | Push + arc pelan, rendah. | |
+| 306–386 | Dissolve 8 frame ke jalan perumahan; agen asuransi datang bawa papan "PAID". | Push pelan. | Rumput depan kabur. |
+| 387–455 | Lelucon: penipu di ranjang rumah sakit di halaman, dokter. | Diam. | Siang terik. |
+| 456–482 | **Ledakan uang** memenuhi layar = wipe. | | |
+| 483–556 | Mobil merah melaju, kamera **berjalan sejajar**; mobil tosca menabrak. | Tracking. | |
+| 557–827 | Senja **magenta-ungu**: mobil merah dari depan (lampu bloom), lalu orbit ke samping; mobil hitam menjepit. Lampu rem merah memantul di kap tosca. | Tracking mundur + orbit pelan. | Langit ungu, aspal ungu gelap, merah & tosca jenuh. |
+| 828–883 | Dissolve 12 frame ke ruangan, tumpukan uang naik bergelombang, penipu joget. | | |
+| 884–965 | Malam: **mobil hijau jatuh dari langit** ke garasi (lelucon), lalu ditabrak truk putih; serpihan + asap abu. | Diam rendah. | Biru malam, lampu teras. |
+| 966–1100 | Dissolve 6 frame ke kantor asuransi simetris (gedung pencakar di jendela), bos menelpon, alis naik. | Hampir diam. | Kayu hangat + langit biru. |
+| 1101–1160 | Malam kolam: penipu di kolam, bebek karet, lampu tali; mata ">" "<" saat tertawa. | Diam. | Bohlam hangat ber-halo. |
+| 1161–1306 | Malam: penipu + polisi; korban lewat sangat dekat lensa; tiga tokoh di **elips cahaya senter**; asap naik. | Mundur + naik. | Biru tua + kolam cahaya putih. |
+| 1307–1312 | **Wipe oleh pilar/wiper** yang lewat diagonal. | | |
+| 1313–1399 | Pagi hujan: lelaki pendiam di mobil tua, dari samping. | Tracking sejajar. | Hijau-abu desaturasi, lampu rem memantul di aspal basah. |
+| 1400–1495 | POV dalam mobil tua: mobil merah ngerem, penipu keluar pegang leher. | Diam. | Kaca basah. |
+| 1496–1611 | Dissolve ke kursi belakang: lelaki pendiam **diam saja, muka datar**, menunjuk kotak kecil di kaca. | **Ditahan diam lama**. | |
+| 1612–1655 | Penipu menempelkan muka ke kaca (muka gepeng, lucu). | | |
+| 1656–1695 | Potong ke **sudut dashcam** (teks jam di pojok): mata penipu jadi bulat besar + **tetes keringat**. | Diam. | Vignette gelap bawah. |
+| 1696–1799 | Rekaman dashcam: jalan kosong, mobil merah ngerem tanpa alasan; **wiper menyapu** 2 kali. | Diam. | Hujan abu-biru. |
+| 1800–1867 | Dissolve ke dalam mobil: lelaki pendiam, langit **jadi cerah biru** (masalah selesai), senyum tipis. | Push sangat pelan lalu diam. | |
+
+**Yang dipakai untuk Cipularang dari video ini:**
+- Kamera tenang: tracking sejajar kendaraan, orbit pelan, POV dari kursi sopir; whip hanya di momen tabrakan.
+- Tokoh yang benar (lelaki pendiam / Darto) **diam, muka datar**; yang salah heboh. Kamera ditahan di muka
+  datarnya sebelum pengungkapan.
+- Penutup: langit/cahaya berubah cerah sebagai tanda selesai, lalu tahan.
+- Warna per babak: siang terik biru jenuh → senja magenta → malam biru + kolam cahaya hangat → hujan abu-hijau.
