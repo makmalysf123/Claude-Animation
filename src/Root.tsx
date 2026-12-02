@@ -43,9 +43,14 @@ import { LadakhFilm, LADAKH_FRAMES } from "./videos/ladakh/Film";
 import { LadakhCaptions, LADAKH_CAP_FRAMES } from "./videos/ladakh/Captions";
 import { ContactSheet, SHEET_W, SHEET_H, sheetMeta } from "./test/ContactSheet";
 import { RoomCamTest, RoomCamTestBlur, ROOMCAM_FRAMES, roomCamFrames } from "./videos/room/RoomCamTest";
+import { HijauFilm, HijauFilmBlur, HIJAU_FRAMES } from "./videos/hijau/Film";
+import { HijauFinal, HIJAU_FINAL_FRAMES } from "./videos/hijau/Final";
 
 export const RemotionRoot: React.FC = () => (
   <>
+  <Composition id="HijauFilm" component={HijauFilm} durationInFrames={HIJAU_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HijauFinal" component={HijauFinal} durationInFrames={HIJAU_FINAL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HijauFilmBlur" component={HijauFilmBlur} durationInFrames={HIJAU_FRAMES * 4} fps={120} width={1080} height={1920} />
   <Composition id="RoomCamTest" component={RoomCamTest} durationInFrames={ROOMCAM_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ speed: 1 }} calculateMetadata={({ props }) => ({ durationInFrames: roomCamFrames(props.speed) })} />
   <Composition id="RoomCamTestBlur" component={RoomCamTestBlur} durationInFrames={ROOMCAM_FRAMES * 4} fps={120} width={1080} height={1920} defaultProps={{ speed: 1 }} calculateMetadata={({ props }) => ({ durationInFrames: roomCamFrames(props.speed) * 4 })} />
   <Composition id="KopiFilm" component={KopiFilm} durationInFrames={KOPI_FRAMES} fps={30} width={1080} height={1920} />
