@@ -41,6 +41,10 @@ import { GaramCaptions, GARAM_CAP_FRAMES } from "./videos/garam/Captions";
 import { LadakhSetTest } from "./videos/ladakh/SetTest";
 import { LadakhFilm, LADAKH_FRAMES } from "./videos/ladakh/Film";
 import { LadakhCaptions, LADAKH_CAP_FRAMES } from "./videos/ladakh/Captions";
+import { PilotModelTest } from "./videos/pilot/ModelTest";
+import { PilotSetTest } from "./videos/pilot/SetTest";
+import { PilotFilm, PILOT_FRAMES } from "./videos/pilot/Film";
+import { PilotCaptions, PILOT_CAP_FRAMES } from "./videos/pilot/Captions";
 import { ContactSheet, SHEET_W, SHEET_H, sheetMeta } from "./test/ContactSheet";
 import { RoomCamTest, RoomCamTestBlur, ROOMCAM_FRAMES, roomCamFrames } from "./videos/room/RoomCamTest";
 import { HijauFilm, HijauFilmBlur, HIJAU_FRAMES } from "./videos/hijau/Film";
@@ -66,6 +70,10 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="GaramFilm" component={GaramFilm} durationInFrames={GARAM_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LadakhFilm" component={LadakhFilm} durationInFrames={LADAKH_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="LadakhCaptions" component={LadakhCaptions} durationInFrames={LADAKH_CAP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PilotCaptions" component={PilotCaptions} durationInFrames={PILOT_CAP_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PilotFilm" component={PilotFilm} durationInFrames={PILOT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PilotSetTest"component={PilotSetTest} durationInFrames={300} fps={30} width={1080} height={1920} />
+  <Composition id="PilotModelTest" component={PilotModelTest} durationInFrames={810} fps={30} width={1080} height={1920} />
   <Composition id="LadakhSetTest" component={LadakhSetTest} durationInFrames={150} fps={30} width={1080} height={1920} />
   <Composition id="GaramCaptions" component={GaramCaptions} durationInFrames={GARAM_CAP_FRAMES} fps={30} width={1080} height={1920} />
   {([["EmasPrevA", EmasPrevA], ["EmasPrevB", EmasPrevB], ["EmasPrevC", EmasPrevC]] as const).map(([id, C]) => <Composition key={id} id={id} component={C} durationInFrames={EMAS_PREV_FRAMES} fps={30} width={1080} height={1920} />)}
