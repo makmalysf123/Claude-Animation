@@ -30,7 +30,8 @@ export const camPath = (keys: Key[], t: number) => {
   return { pos: [pos[0] + d * noise(t * 0.6, 1), pos[1] + d * noise(t * 0.7, 2), pos[2]] as V3, look, fov: (a.fov ?? 40) + ((b.fov ?? 40) - (a.fov ?? 40)) * u };
 };
 export type Ctx = { t: number; cam: THREE.PerspectiveCamera; set: SetLike; card: (i: number) => ToonCard };
-export type SceneDef = { from: number; to: number; mk: () => SetLike; keys: Key[]; act: (c: Ctx) => void; fog: string; dens: number; bg: string; focus?: (t: number) => V3; cInf?: number; night?: boolean; env?: number; ao?: [number, number, number]; bloom?: number; exposure?: number; grade?: [V3, V3, number]; sat?: number; contrast?: number; satAt?: (t: number) => number; fadeAt?: (t: number) => number; near?: number; far?: number };
+export type SceneDef = { from: number; to: number; mk: () => SetLike; keys: Key[]; act: (c: Ctx) => void; fog: string; dens: number; bg: string; focus?: (t: number) => V3; cInf?: number; night?: boolean; env?: number; ao?: [number, number, number]; bloom?: number; exposure?: number; grade?: [V3, V3, number]; sat?: number; contrast?: number; satAt?: (t: number) => number; fadeAt?: (t: number) => number; near?: number; far?: number; /** flat-depth pull for every card (ToonCard.depthPull) */ cardPull?: number;
+  /** local times of hard cuts inside the scene: blur sub-samples just before a cut snap onto it, so no frame mixes two shots */ cuts?: number[] };
 /** split toning after tone mapping: shadows pushed toward \`sh\`, highlights toward \`hi\` (0.5 = neutral), strength k */
 class SplitTone extends Effect {
   constructor(sh: V3, hi: V3, k: number) {
@@ -54,14 +55,15 @@ export const subTime = (F: number, k: number) => { if (k <= 1) return F / FPS; c
 export const withBlur = <P extends object>(C: React.ComponentType<P>, k = 4): React.FC<P> => (p) => <SubCtx.Provider value={k}><C {...p} /></SubCtx.Provider>;
 
 const Inner: React.FC<{ S: SceneDef; k: number }> = ({ S, k }) => {
-  const f = useCurrentFrame(), t = subTime(f, k);
+  const f = useCurrentFrame(); let t = subTime(f, k);
+  for (const c of S.cuts ?? []) if (t >= c - 0.25 / FPS && t < c) t = c; // the frame at a cut belongs wholly to the new shot
   const { camera, scene, gl } = useThree(); const cam = camera as THREE.PerspectiveCamera;
   const set = useMemo(() => S.mk(), [S]);
   let env = envCache.get(gl); if (!env) { const pm = new THREE.PMREMGenerator(gl); env = pm.fromScene(new RoomEnvironment(), 0.04).texture; envCache.set(gl, env); }
   scene.environment = env; scene.environmentIntensity = S.env ?? (S.night ? 0.12 : 0.35);
   gl.shadowMap.type = THREE.PCFSoftShadowMap;
   const cards = useMemo(() => new Map<number, ToonCard>(), [set]);
-  const card = (i: number) => { let c = cards.get(i); if (!c) { c = new ToonCard(set.root); if (S.night) { c.shade = 1; (c.mesh.material as THREE.MeshBasicMaterial).color.setRGB(0.86, 0.88, 0.97); } else c.shade = 0.35; cards.set(i, c); } return c; };
+  const card = (i: number) => { let c = cards.get(i); if (!c) { c = new ToonCard(set.root); if (S.cardPull) c.depthPull = S.cardPull; if (S.night) { c.shade = 1; (c.mesh.material as THREE.MeshBasicMaterial).color.setRGB(0.86, 0.88, 0.97); } else c.shade = 0.35; cards.set(i, c); } return c; };
   const post = useMemo(() => ({
     ao: (() => { const a = new N8AOPostPass(scene, camera, W, H); const [r, fo, k] = S.ao ?? [0.6, 0.5, 3.0]; Object.assign(a.configuration, { aoRadius: r, distanceFalloff: fo, intensity: k, gammaCorrection: false, halfRes: false, aoSamples: 16, denoiseSamples: 8 }); return a; })(),
     lens: new LensBlur({ maxCoC: 22, nearScale: 1.1 }),

@@ -33,6 +33,13 @@ Semuanya ditulis ulang dalam Node dan tidak butuh Python. Ditambahkan pada 2026-
 - Caption dan teks dipasang SETELAH blur (CapCut atau komposisi caption), supaya tetap tajam.
 - Hapus `tmp/blur/*.mp4` setelah selesai, tapi tanya user dulu.
 
+**Pelajaran dari film Cipularang (2026-11-29):**
+- **Biaya nyata:** render biasa film 2 menit = 6 menit; versi blur = sekitar 25 menit, ditambah ~5 menit perata-rataan. Untuk film final yang punya gerakan cepat, langsung render seluruh film dengan blur.
+- **Pose tokoh kartun dihitung per frame utuh** (`actAt` di `src/lib/acting.ts` membulatkan waktunya). Kalau tidak, gerakan "patah" yang disengaja (jongkok lalu loncat kaget) tertangkap dua posisinya sekaligus dan wajah jadi dobel. Kamera dan kendaraan tetap kena blur.
+- **Apa pun yang berganti per frame harus pakai `Math.round(t * 30)`,** bukan `Math.floor` atau `t * 10`/`t * 15`. Contohnya kunci overlay, getaran kepala, dan getaran mulut. Kalau tidak, 4 sampel dalam satu frame bisa jatuh ke dua nilai berbeda (mata jadi seperti spiral).
+- **Masih terlihat 4 bayangan?** Gerakannya terlalu cepat. Contohnya kamera yang menyapu 180° saat truk lewat 3 m di sampingnya. Rancang ulang shot-nya (kamera diam, truk keluar frame dengan kecepatan sekitar 40°/detik); jangan menambah sampel.
+- **Cara cek:** `node scripts/motion_scan.mjs video.mp4 <frame-potongan>` mendaftar frame di dalam shot yang berubah terlalu cepat. `node scripts/vsheet.mjs video.mp4 out.png <mulai> <jumlah>` menyusun frame berurutan dari video aslinya untuk dilihat.
+
 ## 2. Pengukur tempo
 ```bash
 node scripts/pacing.mjs video.mp4

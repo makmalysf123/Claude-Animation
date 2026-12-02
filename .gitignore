@@ -27,3 +27,7 @@ public/garam/final/
 
 # Copy of the user's final CapCut edit (input for the LadakhCaptions comp; the original stays in their folder)
 public/ladakh/final/
+
+# Rendered film inputs for the caption comps (made by the render pipeline, tens of MB each) and copies of final edits
+public/*/render/
+public/*/final/

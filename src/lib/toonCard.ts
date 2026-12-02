@@ -17,12 +17,26 @@ export class ToonCard {
   /** night relight: shade 0..1 darkens the side away from the key light (cool blue), lift brightens the lit edge */
   shade = 0; shadeCol = "18,22,58"; liftCol = "190,210,255";
   mesh: THREE.Mesh; shadow: THREE.Mesh; contact: THREE.Mesh;
+  private pullU = { value: 0 };
+  /** flat depth: > 0 = the card is depth-tested as one flat cut-out at its middle, pulled this many metres to the camera */
+  get depthPull() { return this.pullU.value; }
+  set depthPull(v: number) { this.pullU.value = v; }
   constructor(parent: THREE.Object3D, private k = 2) {
     this.canvas.width = 600 * k; this.canvas.height = 1000 * k; this.g = this.canvas.getContext("2d")!;
     this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
     const geo = new THREE.PlaneGeometry(600 * SU, 1000 * SU); geo.translate(0, 475 * SU, 0);
     this.mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, toneMapped: false }));
     this.mesh.layers.set(NOINK); this.mesh.renderOrder = 2;
+    // optional "flat depth" (off unless depthPull is set): the whole card takes the depth of one point at its middle,
+    // pulled `depthPull` metres toward the camera, so a seat or bench it sits on is drawn behind it as a whole instead
+    // of slicing through the drawing (Telepon Pak Wayan v2 notes). depthPull = 0 keeps the old behaviour exactly.
+    const pull = this.pullU;
+    (this.mesh.material as THREE.MeshBasicMaterial).onBeforeCompile = (sh) => {
+      sh.uniforms.uPull = pull;
+      sh.vertexShader = "uniform float uPull;\n" + sh.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
+        if (uPull > 0.0) { vec4 aV = modelViewMatrix * vec4(0.0, ${(475 * SU).toFixed(5)}, 0.0, 1.0); aV.xyz += normalize(-aV.xyz) * uPull;
+          vec4 aC = projectionMatrix * aV; gl_Position.z = aC.z / aC.w * gl_Position.w; }`);
+    };
     this.shadow = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: this.tex, alphaTest: 0.5, side: THREE.DoubleSide, colorWrite: false, depthWrite: false }));
     this.shadow.castShadow = true; this.shadow.layers.set(NOINK);
     this.contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }));

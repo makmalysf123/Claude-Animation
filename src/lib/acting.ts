@@ -84,7 +84,7 @@ export const speechAt = (words: Word[], t: number, style: TalkStyle, seed: numbe
   const lip = (ch: string) => "mbp".includes(ch);
   if ((cons && local < 0.25) || closing) { const ch = closing || cons; pick = lip(ch) ? { kind: "m", open: 0 } : set.c[Math.floor(h * set.c.length)]; }
   else { const v = unit.v[0], list = v === "a" ? set.a : v === "e" || v === "i" ? set.e : set.o; pick = list[Math.floor(h * list.length)]; }
-  const stress = w.stress ? 1.18 : 1, jit = 0.85 + 0.3 * hash(Math.floor((t * FPS) / 2) + seed);
+  const stress = w.stress ? 1.18 : 1, jit = 0.85 + 0.3 * hash(Math.floor(Math.round(t * FPS) / 2) + seed); // round first: motion-blur sub-samples of one frame get the same value
   return { mouth: { ...pick, open: pick.open * stress * jit * size, w: (pick.w ?? 1) * (0.9 + 0.2 * hash(h * 13)) * (0.8 + 0.2 * size), dx: (hash(h * 7) - 0.5) * 0.09, tilt: (hash(h * 5) - 0.5) * 0.2 }, sinceSyl, stressT };
 };
 
@@ -126,7 +126,10 @@ export const dartAt = (t: number, seed: number, range = 0.8): [number, number] =
 };
 
 /** the full pose of an actor at time t (seconds) */
-export const actAt = (A: Actor, t: number, x = 300): Pose => {
+export const actAt = (A: Actor, t0: number, x = 300): Pose => {
+  // cartoon acting is drawn "on ones": the pose is taken at the nearest whole frame, so motion-blur sub-samples of one
+  // frame share it (snaps like the shock take stay crisp instead of double-exposed). At plain 30 fps this changes nothing.
+  const t = Math.round(t0 * FPS) / FPS;
   const S = resolve(A);
   let i = 0; for (let k = 0; k < S.length; k++) if (S[k].t <= t) i = k;
   const cur = S[i], prev = S[Math.max(0, i - 1)], ue = i === 0 ? 1 : sm((t - cur.t) / (4 / FPS));
@@ -192,7 +195,7 @@ export const actAt = (A: Actor, t: number, x = 300): Pose => {
   const headS = 1 + 0.3 * pop - 0.08 * antic;
   const hold = sm((t - cur.t) / (10 / FPS)), msA = Mp.headScale ?? [1, 1], msB = Mc.headScale ?? [1, 1];
   const moodSX = lerp(msA[0], msB[0], hold), moodSY = lerp(msA[1], msB[1], hold), lift = lerp(Mp.lift ?? 0, Mc.lift ?? 0, sm((t - cur.t) / (2 / FPS)));
-  const shake = since > 0 && since < 0.6 ? (1 - since / 0.6) * (Mc.shake ?? 0) : 0, sh2 = (Math.floor(t * FPS / 2) % 2 ? 1 : -1) * shake * (0.7 + 0.3 * hash(Math.floor(t * FPS / 2)));
+  const shake = since > 0 && since < 0.6 ? (1 - since / 0.6) * (Mc.shake ?? 0) : 0, sh2 = (Math.floor(Math.round(t * FPS) / 2) % 2 ? 1 : -1) * shake * (0.7 + 0.3 * hash(Math.floor(Math.round(t * FPS) / 2)));
   // ---- limbs ----
   const arms = [0, 1].map((k) => {
     const s = k ? 1 : -1, L = limbMix(mirror(ARM[prev.arms[k]], s), mirror(ARM[cur.arms[k]], s), uArm);
