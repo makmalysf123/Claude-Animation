@@ -47,6 +47,9 @@ import { PilotFilm, PILOT_FRAMES } from "./videos/pilot/Film";
 import { PilotCaptions, PILOT_CAP_FRAMES } from "./videos/pilot/Captions";
 import { ContactSheet, SHEET_W, SHEET_H, sheetMeta } from "./test/ContactSheet";
 import { RoomCamTest, RoomCamTestBlur, ROOMCAM_FRAMES, roomCamFrames } from "./videos/room/RoomCamTest";
+import { WayanSetTest, WAYAN_SET_FRAMES } from "./videos/wayan/SetTest";
+import { WayanFilm, WAYAN_FRAMES } from "./videos/wayan/Film";
+import { WayanCaptions, WAYAN_CAP_FRAMES } from "./videos/wayan/Captions";
 import { HijauFilm, HijauFilmBlur, HIJAU_FRAMES } from "./videos/hijau/Film";
 import { HijauFinal, HIJAU_FINAL_FRAMES } from "./videos/hijau/Final";
 
@@ -55,6 +58,9 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="HijauFilm" component={HijauFilm} durationInFrames={HIJAU_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HijauFinal" component={HijauFinal} durationInFrames={HIJAU_FINAL_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="HijauFilmBlur" component={HijauFilmBlur} durationInFrames={HIJAU_FRAMES * 4} fps={120} width={1080} height={1920} />
+  <Composition id="WayanSetTest" component={WayanSetTest} durationInFrames={WAYAN_SET_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="WayanFilm" component={WayanFilm} durationInFrames={WAYAN_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="WayanCaptions" component={WayanCaptions} durationInFrames={WAYAN_CAP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="RoomCamTest" component={RoomCamTest} durationInFrames={ROOMCAM_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ speed: 1 }} calculateMetadata={({ props }) => ({ durationInFrames: roomCamFrames(props.speed) })} />
   <Composition id="RoomCamTestBlur" component={RoomCamTestBlur} durationInFrames={ROOMCAM_FRAMES * 4} fps={120} width={1080} height={1920} defaultProps={{ speed: 1 }} calculateMetadata={({ props }) => ({ durationInFrames: roomCamFrames(props.speed) * 4 })} />
   <Composition id="KopiFilm" component={KopiFilm} durationInFrames={KOPI_FRAMES} fps={30} width={1080} height={1920} />
