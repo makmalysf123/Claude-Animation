@@ -54,6 +54,8 @@ import { CipSetTest, CIP_SET_FRAMES } from "./videos/cipularang/SetTest";
 import { CipularangFilm, CipularangFilmBlur, CIP_FRAMES } from "./videos/cipularang/Film";
 import { CipularangCaptions, CIP_CAP_FRAMES } from "./videos/cipularang/Captions";
 import { CipularangThumb } from "./videos/cipularang/Thumb";
+import { PetirCaptions, PETIR_CAP_FRAMES } from "./videos/petir/Captions";
+import { PetirFilm, PetirFilmBlur, PETIR_FRAMES } from "./videos/petir/Film";
 import { HijauFilm, HijauFilmBlur, HIJAU_FRAMES } from "./videos/hijau/Film";
 import { HijauFinal, HIJAU_FINAL_FRAMES } from "./videos/hijau/Final";
 
@@ -66,6 +68,9 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CipularangFilmBlur" component={CipularangFilmBlur} durationInFrames={CIP_FRAMES * 4} fps={120} width={1080} height={1920} />
   <Composition id="CipularangCaptions" component={CipularangCaptions} durationInFrames={CIP_CAP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CipularangThumb" component={CipularangThumb} durationInFrames={3} fps={30} width={1080} height={1920} />
+  <Composition id="PetirFilm" component={PetirFilm} durationInFrames={PETIR_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="PetirFilmBlur" component={PetirFilmBlur} durationInFrames={PETIR_FRAMES * 4} fps={120} width={1080} height={1920} />
+  <Composition id="PetirCaptions" component={PetirCaptions} durationInFrames={PETIR_CAP_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="CipSetTest" component={CipSetTest} durationInFrames={CIP_SET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="WayanSetTest" component={WayanSetTest} durationInFrames={WAYAN_SET_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="WayanFilm" component={WayanFilm} durationInFrames={WAYAN_FRAMES} fps={30} width={1080} height={1920} />
